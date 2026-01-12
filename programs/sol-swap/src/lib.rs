@@ -20,4 +20,11 @@ pub mod sol_swap {
      instructions::send_offered_tokens_to_valut(&ctx, token_a_offered_amount)?;
      instructions::save_offer(ctx, id, token_b_wanted_amount)
     }
+
+    pub fn take_offer(ctx: Context<TakeOffer>, token_b_wanted_amount: u64) -> Result<()> {
+     instructions::take_offer::send_wanted_tokens_to_maker(&ctx, token_b_wanted_amount)?;
+     instructions::take_offer::withdraw_and_close_vault(ctx)?;
+     Ok(())
+
+    }
 }
